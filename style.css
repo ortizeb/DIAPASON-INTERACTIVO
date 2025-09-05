@@ -1,0 +1,214 @@
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #222;
+    color: #eee;
+    margin: 20px;
+}
+
+h1 {
+    color: #00bcd4;
+}
+
+.controls {
+    margin-bottom: 20px;
+    background-color: #333;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.controls label, .controls select, .controls button {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #555;
+}
+
+.controls select {
+    background-color: #444;
+    color: #eee;
+}
+
+.controls button {
+    background-color: #00bcd4;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+.controls button:hover {
+    background-color: #0097a7;
+}
+
+#fretboard-wrapper {
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#fretboard-container {
+    display: flex;
+    flex-direction: column-reverse;
+    border: 2px solid #5a3c2c;
+    background-color: #4d2f1e;
+    padding: 0;
+    border-radius: 5px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.string {
+    display: flex;
+    height: 25px;
+    margin: 0;
+    position: relative;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+.string:first-of-type {
+    border-top: none;
+}
+.string:last-of-type {
+    border-bottom: none;
+}
+
+.fret {
+    flex-grow: 1;
+    border-right: 2px solid #888;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    min-width: 32px; /* Ajuste crucial para que el traste 24 se muestre */
+    transition: background-color 0.2s;
+}
+
+/* El traste cero (cejilla) */
+.fret.open-fret {
+    border-right: 5px solid #888;
+    background-color: #333;
+    min-width: 32px; /* Debe coincidir */
+}
+
+/* Marcas de los trastes (dots) */
+.fret[data-fret="3"], .fret[data-fret="5"], .fret[data-fret="7"], .fret[data-fret="9"],
+.fret[data-fret="15"], .fret[data-fret="17"], .fret[data-fret="19"], .fret[data-fret="21"] {
+    position: relative;
+}
+
+.fret[data-fret="3"]::before, .fret[data-fret="5"]::before, .fret[data-fret="7"]::before, .fret[data-fret="9"]::before,
+.fret[data-fret="15"]::before, .fret[data-fret="17"]::before, .fret[data-fret="19"]::before, .fret[data-fret="21"]::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #aaa;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.fret[data-fret="12"]::before, .fret[data-fret="24"]::before {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #aaa;
+    border-radius: 50%;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.fret[data-fret="12"]::after, .fret[data-fret="24"]::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #aaa;
+    border-radius: 50%;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+}
+
+.note-display {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: black;
+    font-size: 0.8em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+    z-index: 2;
+    transition: transform 0.1s ease;
+}
+
+/* Estilo específico para las notas del traste 0 (cuerdas al aire) */
+.fret.open-fret .note-display {
+    background-color: #555;
+    color: white;
+}
+
+.note-display:hover {
+    transform: scale(1.1);
+}
+
+.fret-note-info {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+    font-size: 0.7em;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out;
+    z-index: 10;
+}
+
+.fret:hover .fret-note-info {
+    opacity: 1;
+}
+
+/* Eliminamos completamente los estilos de los números de traste */
+#fret-numbers-container {
+    display: none;
+}
+
+.fret-number {
+    display: none;
+}
+
+/* Colores para los intervalos */
+.interval-1 { background-color: #e91e63; color: white; }
+.interval-2 { background-color: #00bcd4; color: black; }
+.interval-3 { background-color: #4caf50; color: black; }
+.interval-4 { background-color: #ffc107; color: black; }
+.interval-5 { background-color: #9c27b0; color: white; }
+.interval-6 { background-color: #ff9800; color: black; }
+.interval-7 { background-color: #3f51b5; color: white; }

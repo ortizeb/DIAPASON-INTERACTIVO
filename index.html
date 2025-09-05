@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diapasón Interactivo de Guitarra</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Diapasón Interactivo de Guitarra</h1>
+    <div class="controls">
+        <label for="tuningSelect">Afinación:</label>
+        <select id="tuningSelect">
+            <option value="standard">Standard (E-A-D-G-B-E)</option>
+            <option value="dropD">Drop D (D-A-D-G-B-E)</option>
+            <option value="dadgad">DADGAD (D-A-D-G-A-D)</option>
+            <option value="dropC">Drop C (C-G-C-F-A-D)</option>
+            <option value="standardD">D estándar (D-G-C-F-A-D)</option>
+            <option value="openC">Open C (C-G-C-G-C-E)</option>
+            <option value="standardC">C estándar (C-F-A♯-D♯-G-C)</option>
+            <option value="standardB">B estándar (B-E-A-D-F♯-B)</option>
+            <option value="dropA">Drop A (A-E-A-D-F♯-B)</option>
+            <option value="openG">Open G (D-G-D-G-B-D)</option>
+        </select>
+        
+        <label for="rootNote">Tónica:</label>
+        <select id="rootNote">
+            <option value="C">C</option>
+            <option value="C#">C#</option>
+            <option value="D">D</option>
+            <option value="D#">D#</option>
+            <option value="E">E</option>
+            <option value="F">F</option>
+            <option value="F#">F#</option>
+            <option value="G">G</option>
+            <option value="G#">G#</option>
+            <option value="A">A</option>
+            <option value="A#">A#</option>
+            <option value="B">B</option>
+        </select>
+
+        <label for="scaleType">Tipo de Escala/Acorde:</label>
+        <select id="scaleType">
+            <optgroup label="Escalas mayores y menores">
+                <option value="major">Escala mayor (diatónica)</option>
+                <option value="minor">Escala menor natural</option>
+                <option value="harmonicMinor">Escala menor armónica</option>
+                <option value="melodicMinor">Escala menor melódica</option>
+            </optgroup>
+            <optgroup label="Modos griegos">
+                <option value="ionian">Jónico (Ionian)</option>
+                <option value="dorian">Dórico (Dorian)</option>
+                <option value="phrygian">Frigio (Phrygian)</option>
+                <option value="lydian">Lidio (Lydian)</option>
+                <option value="mixolydian">Mixolidio (Mixolydian)</option>
+                <option value="aeolian">Eólico (Aeolian)</option>
+                <option value="locrian">Locrio (Locrian)</option>
+            </optgroup>
+            <optgroup label="Escalas pentatónicas">
+                <option value="pentatonicMajor">Pentatónica mayor</option>
+                <option value="pentatonicMinor">Pentatónica menor</option>
+                <option value="blues">Pentatónica blues</option>
+            </optgroup>
+            <optgroup label="Escalas simétricas">
+                <option value="chromatic">Escala cromática</option>
+                <option value="wholeTone">Escala de tonos enteros</option>
+                <option value="diminishedHT">Escala disminuida (H-T)</option>
+                <option value="diminishedTH">Escala disminuida (T-H)</option>
+            </optgroup>
+            <optgroup label="Escalas exóticas">
+                <option value="phrygianDominant">Frigia dominante (española)</option>
+                <option value="hungarianMinor">Húngara menor</option>
+                <option value="hungarianMajor">Húngara mayor</option>
+                <option value="neapolitanMinor">Napolitana menor</option>
+                <option value="neapolitanMajor">Napolitana mayor</option>
+                <option value="doubleHarmonic">Doble armónica (bizantina)</option>
+                <option value="enigmatic">Enigmática</option>
+                <option value="hirajoshi">Japonesa Hirajōshi</option>
+                <option value="inSen">Japonesa In Sen</option>
+                <option value="kumoi">Japonesa Kumoi</option>
+                <option value="yo">Japonesa Yo</option>
+            </optgroup>
+            <optgroup label="Escalas de jazz/rock/metal">
+                <option value="bebopMajor">Bebop mayor</option>
+                <option value="bebopMinor">Bebop menor</option>
+                <option value="bebopDominant">Bebop dominante</option>
+                <option value="altered">Alterada (superlocria)</option>
+                <option value="mixolydianb6">Mixolidia ♭6</option>
+                <option value="mixolydianb2b6">Mixolidia ♭2 ♭6</option>
+                <option value="lydianAugmented">Lidia aumentada</option>
+                <option value="lydianb7">Lidia ♭7</option>
+                <option value="lydianDominant">Lidia dominante</option>
+            </optgroup>
+        </select>
+
+        <button id="showNotes">Mostrar Escala</button>
+        <button id="clearFretboard">Limpiar Diapasón</button>
+    </div>
+
+    <div id="fretboard-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
